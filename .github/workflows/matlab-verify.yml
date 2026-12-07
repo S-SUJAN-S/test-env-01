@@ -1,0 +1,36 @@
+name: MATLAB Cloud Verification (26 Experiments)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  run-matlab-experiments:
+    name: Execute 26 Lab Experiments on MathWorks Cloud
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up MATLAB (Communications + 5G + Signal Processing)
+        uses: matlab-actions/setup-matlab@v2
+        with:
+          products: >
+            Communications_Toolbox
+            5G_Toolbox
+            Signal_Processing_Toolbox
+
+      - name: Run all 26 experiments and capture figures
+        uses: matlab-actions/run-command@v2
+        with:
+          command: run_all_26
+
+      - name: Upload experiment figures and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matlab-26-results
+          path: results/
+          retention-days: 14
