@@ -40,12 +40,13 @@ end
 fprintf('\nSUMMARY: PASS=%d, FAIL=%d, TOTAL=%d\n', passCount, failCount, length(files));
 fprintf(fidLog, 'SUMMARY: PASS=%d, FAIL=%d, TOTAL=%d\n', passCount, failCount, length(files));
 fclose(fidLog);
+if failCount > 0
+    error('One or more MATLAB experiments failed (%d failed).', failCount);
+end
 end
 
 function [ok, figCount, errMsg] = runOneScript(scriptPath, expOutDir)
-ok = false;
-figCount = 0;
-errMsg = '';
+setappdata(0, 'EXP_OUT_DIR', expOutDir);
 close all;
 try
     diaryFile = fullfile(expOutDir, 'console.txt');
@@ -54,12 +55,13 @@ try
     run(scriptPath);
     diary off;
 
+    outDir = getappdata(0, 'EXP_OUT_DIR');
     figs = findall(0, 'Type', 'figure');
     figCount = length(figs);
     for fIdx = 1:figCount
         figH = figs(fIdx);
         set(figH, 'Color', 'w');
-        outPng = fullfile(expOutDir, sprintf('fig_%02d.png', fIdx));
+        outPng = fullfile(outDir, sprintf('fig_%02d.png', fIdx));
         try
             exportgraphics(figH, outPng, 'Resolution', 150);
         catch
@@ -68,9 +70,12 @@ try
     end
     close all;
     ok = true;
+    errMsg = '';
 catch ME
     try diary off; catch, end
     close all;
+    ok = false;
+    figCount = 0;
     errMsg = ME.message;
 end
 end
