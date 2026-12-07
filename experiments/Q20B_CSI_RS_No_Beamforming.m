@@ -51,7 +51,7 @@ for idx_snr = 1:length(SNR_dB_range)
         for sc = 1:N_sc
             rx_signal(:,sc) = H(:,:,sc)*tx_signal(:,sc) + noise(:,sc);
         end
-        detected_before = pskdemod(rx_signal,M,0);
+        detected_before = pskdemod(rx_signal,M,0,'bin');
         errors_before = errors_before + sum(detected_before ~= data_symbols);
     end
     SER_before(idx_snr) = errors_before/(N_sc*N_realizations);

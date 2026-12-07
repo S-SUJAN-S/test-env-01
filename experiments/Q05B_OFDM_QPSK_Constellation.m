@@ -15,7 +15,6 @@ data = randi([0 1], curNumBits, 1);
 modSymbols = pskmod(bi2de(reshape(data, k, []).','left-msb'), M, pi/4);
 
 % Transmit Constellation Diagram (before IFFT)
-figure;
 scatterplot(modSymbols(1:min(5000,numel(modSymbols))));
 title('Transmit Constellation - QPSK');
 grid on;
@@ -37,7 +36,6 @@ rxSymbols = rxSymbolsMatrix(:);
 rxDec = pskdemod(rxSymbols, M, pi/4);
 
 % Received Constellation Plot
-figure;
 validSymbols = rxSymbols(~isnan(rxSymbols) & ~isinf(rxSymbols));
 scatterplot(validSymbols(1:min(5000,numel(validSymbols))));
 title('Received Constellation - QPSK OFDM');

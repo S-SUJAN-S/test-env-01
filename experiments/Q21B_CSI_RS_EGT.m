@@ -67,10 +67,10 @@ for idx_snr = 1:length(SNR_dB_range)
         for sc = 1:N_sc
             rx_signal(:,sc) = H(:,:,sc)*tx_signal(:,sc) + noise(:,sc);
             w_bf = exp(1j*angle(H(:,:,sc)')); w_bf = w_bf/norm(w_bf);
-            rx_signal_BF(:,sc) = H(:,:,sc)*w_bf.*pilot(sc);
+            rx_signal_BF(:,sc) = H(:,:,sc)*w_bf.*pilot(sc) + noise(:,sc);
         end
-        errors_before = errors_before + sum(pskdemod(rx_signal,M,0) ~= data_symbols);
-        errors_BF = errors_BF + sum(pskdemod(rx_signal_BF,M,0) ~= data_symbols);
+        errors_before = errors_before + sum(pskdemod(rx_signal,M,0,'bin') ~= data_symbols);
+        errors_BF = errors_BF + sum(pskdemod(rx_signal_BF,M,0,'bin') ~= data_symbols);
     end
     SER_before(idx_snr) = errors_before/(N_sc*N_realizations);
     SER_BF(idx_snr) = errors_BF/(N_sc*N_realizations);

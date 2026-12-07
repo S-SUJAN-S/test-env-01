@@ -35,6 +35,9 @@ for i = 1:length(modSchemes)
     plot(real(txSignalsIFFT{i}), 'Color', colors(i), 'LineWidth', 1.5); hold on;
     plot(real(txSignalsIFFT_CP{i}), '--', 'Color', colors(i), 'LineWidth', 1.5); hold off;
     title([modSchemes{i} ': OFDM Time-Domain Waveforms']);
-    xlabel('Sample Index'); ylabel('Amplitude');
+    if i == length(modSchemes)
+        xlabel('Sample Index');
+    end
+    ylabel('Amplitude');
     legend('Without CP','With CP'); grid on;
 end
